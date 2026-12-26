@@ -45,6 +45,11 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   const url = new URL(request.url);
 
+  // 塗り絵お試し版は独立したService Workerに任せる（既存計算アプリのキャッシュから分離）
+  if (url.origin === self.location.origin && url.pathname.startsWith('/cutting-calc/coloring-trial/')) {
+    return;
+  }
+
   // PRO版は専用Service Workerに任せ、無料版のキャッシュ処理から完全に分離する
   if (url.origin === self.location.origin && url.pathname.includes('/cutting-calc/pro/')) {
     return;
@@ -67,3 +72,4 @@ self.addEventListener('fetch', (event) => {
     return response;
   })));
 });
+
